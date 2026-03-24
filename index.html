@@ -1,0 +1,3694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON — Luxury Interior Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --white: #FAFAF8;
+  --off-white: #F5F2EE;
+  --beige: #E8E0D4;
+  --beige-dark: #D4C9B8;
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dark: #A67C35;
+  --black: #0D0D0D;
+  --charcoal: #1A1A1A;
+  --dark-gray: #2C2C2C;
+  --mid-gray: #6B6B6B;
+  --light-gray: #ABABAB;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Montserrat', sans-serif;
+  --nav-height: 80px;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.2s ease;
+  --shadow-sm: 0 2px 20px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 40px rgba(0,0,0,0.12);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--charcoal);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { border: none; cursor: pointer; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); }
+
+/* PAGE SYSTEM */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  transition: background var(--transition), box-shadow var(--transition);
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+nav#navbar.transparent { background: transparent; }
+nav#navbar.scrolled {
+  background: rgba(250,250,248,0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  transition: color var(--transition);
+  cursor: pointer;
+}
+nav#navbar.scrolled .nav-logo { color: var(--charcoal); }
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  transition: color var(--transition-fast);
+  position: relative;
+  cursor: pointer;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: var(--gold-light); }
+nav#navbar.scrolled .nav-links a { color: var(--mid-gray); }
+nav#navbar.scrolled .nav-links a:hover { color: var(--gold-dark); }
+
+.nav-cta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border: 1px solid var(--gold);
+  color: var(--gold) !important;
+  transition: all var(--transition) !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--gold); color: var(--white) !important; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--white);
+  transition: all var(--transition);
+}
+nav#navbar.scrolled .nav-hamburger span { background: var(--charcoal); }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  top: 0; right: -100%;
+  width: 80%; max-width: 340px;
+  height: 100vh;
+  background: var(--charcoal);
+  z-index: 999;
+  transition: right var(--transition);
+  padding: 120px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.mobile-menu.open { right: 0; }
+.mobile-menu a {
+  font-size: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--beige);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 1.5rem;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 998;
+  display: none;
+}
+.mobile-overlay.open { display: block; }
+
+/* ============================================================
+   STICKY WHATSAPP
+   ============================================================ */
+.sticky-wa {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.sticky-wa-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.sticky-wa-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+}
+.sticky-wa-btn svg { width: 28px; height: 28px; fill: white; }
+.sticky-wa-tooltip {
+  background: var(--charcoal);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all var(--transition-fast);
+  pointer-events: none;
+}
+.sticky-wa:hover .sticky-wa-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 30px; height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+.section-title em { font-style: italic; color: var(--gold-dark); }
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--mid-gray);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-top: 1rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-dark);
+  transform: translateX(-100%);
+  transition: transform var(--transition);
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-primary svg { position: relative; z-index: 1; transition: transform var(--transition); }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 30px;
+  border: 1px solid var(--charcoal);
+  color: var(--charcoal);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.btn-outline:hover { background: var(--charcoal); color: var(--white); }
+.btn-outline-light {
+  border-color: rgba(255,255,255,0.6);
+  color: var(--white);
+}
+.btn-outline-light:hover { background: var(--white); color: var(--charcoal); }
+.btn-outline-gold {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.btn-outline-gold:hover { background: var(--gold); color: var(--white); }
+
+.divider-gold {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 1.5rem 0;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   ══════════════ HOME PAGE ══════════════
+   ============================================================ */
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  animation: heroZoom 8s ease forwards;
+}
+@keyframes heroZoom {
+  to { transform: scale(1); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(13,13,13,0.75) 0%, rgba(13,13,13,0.3) 60%, transparent 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 6% 10vh;
+  max-width: 700px;
+}
+.hero-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+.hero-label::before {
+  content: '';
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+}
+.hero-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+  max-width: 420px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 40px; right: 6%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: fadeIn 1s 1.5s both;
+}
+.hero-scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 1.5s 1.5s infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.hero-stats {
+  position: absolute;
+  bottom: 60px; right: 6%;
+  z-index: 1;
+  display: none;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+  from { opacity: 0; }
+}
+
+/* TICKER */
+.ticker {
+  background: var(--charcoal);
+  padding: 14px 0;
+  overflow: hidden;
+}
+.ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 25s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.ticker-item .dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* FEATURED PROJECTS */
+.section-featured {
+  padding: 120px 6%;
+  background: var(--white);
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
+}
+.project-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--beige);
+}
+.project-card:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+.project-card:nth-child(2) { grid-column: span 5; }
+.project-card:nth-child(3) { grid-column: span 5; }
+.project-card:nth-child(4) { grid-column: span 5; grid-column-start: 8; }
+.project-card:nth-child(5) { grid-column: span 7; }
+
+.project-card-img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.project-card:nth-child(1) .project-card-img { min-height: 560px; }
+
+.project-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0) 55%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.project-card:hover .project-card-overlay { opacity: 1; }
+.project-card:hover .project-card-img { transform: scale(1.06); }
+
+.project-card-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 24px;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: all var(--transition);
+}
+.project-card:hover .project-card-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+.project-card-cat {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.project-card-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.project-card:nth-child(1) .project-card-title { font-size: 1.8rem; }
+
+.project-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* SERVICES OVERVIEW */
+.section-services {
+  padding: 120px 6%;
+  background: var(--off-white);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2px;
+  margin-top: 60px;
+}
+.service-card-mini {
+  background: var(--white);
+  padding: 48px 36px;
+  transition: background var(--transition), transform var(--transition);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.service-card-mini::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+.service-card-mini:hover::after { width: 100%; }
+.service-card-mini:hover { transform: translateY(-4px); }
+.service-icon {
+  width: 48px; height: 48px;
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+.service-card-mini h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--charcoal);
+}
+.service-card-mini p {
+  font-size: 0.82rem;
+  color: var(--mid-gray);
+  line-height: 1.8;
+}
+.service-card-mini .arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 20px;
+  transition: gap var(--transition-fast);
+}
+.service-card-mini:hover .arrow-link { gap: 10px; }
+
+/* WHY CHOOSE US */
+.section-why {
+  padding: 120px 6%;
+  background: var(--charcoal);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.why-image-wrap {
+  position: relative;
+}
+.why-image-main {
+  width: 100%;
+  height: 580px;
+  object-fit: cover;
+}
+.why-image-accent {
+  position: absolute;
+  width: 45%;
+  height: 260px;
+  object-fit: cover;
+  bottom: -40px; right: -40px;
+  border: 6px solid var(--charcoal);
+}
+.why-badge {
+  position: absolute;
+  top: 40px; left: -30px;
+  background: var(--gold);
+  padding: 24px 28px;
+  text-align: center;
+}
+.why-badge-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+}
+.why-badge-text {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  margin-top: 4px;
+}
+.why-content .section-label { color: var(--gold); }
+.why-content .section-title { color: var(--white); }
+.why-list {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.why-item {
+  display: flex;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: padding-left var(--transition);
+}
+.why-item:hover { padding-left: 8px; }
+.why-item-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: 0.4;
+  line-height: 1;
+  min-width: 40px;
+  padding-top: 2px;
+}
+.why-item-content h4 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.why-item-content p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+}
+
+/* STATS ROW */
+.section-stats {
+  padding: 80px 6%;
+  background: var(--beige);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.stat-item {
+  background: var(--off-white);
+  padding: 48px 36px;
+  text-align: center;
+  transition: background var(--transition);
+}
+.stat-item:hover { background: var(--white); }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1;
+}
+.stat-num span { color: var(--gold); }
+.stat-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-top: 8px;
+}
+
+/* TESTIMONIALS */
+.section-testimonials {
+  padding: 120px 6%;
+  background: var(--white);
+}
+.testimonials-wrap {
+  margin-top: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.testimonials-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.testimonial-slide {
+  min-width: 100%;
+  padding: 0 10%;
+  text-align: center;
+}
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--charcoal);
+  margin-bottom: 40px;
+}
+.testimonial-quote::before {
+  content: '"';
+  font-size: 5rem;
+  color: var(--gold);
+  opacity: 0.2;
+  line-height: 0;
+  vertical-align: -0.4em;
+  font-style: normal;
+  margin-right: 8px;
+}
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.testimonial-avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+.testimonial-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+.testimonial-role {
+  font-size: 0.75rem;
+  color: var(--mid-gray);
+}
+.testimonial-stars {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.testimonial-stars span {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+.testimonial-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 48px;
+}
+.t-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--beige-dark);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.t-dot.active {
+  width: 24px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+.t-arrow {
+  width: 44px; height: 44px;
+  border: 1px solid var(--beige-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.t-arrow:hover { border-color: var(--gold); background: var(--gold); color: white; }
+
+/* CTA SECTION */
+.section-cta {
+  padding: 120px 6%;
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.section-cta::before {
+  content: 'MAISON';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 20vw;
+  font-weight: 300;
+  color: rgba(255,255,255,0.02);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.cta-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 2rem;
+}
+.cta-title em { font-style: italic; color: var(--gold-light); }
+.cta-subtitle {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.9;
+}
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cta-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 0 auto 2rem;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  padding: 80px 6% 40px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand .logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.footer-brand .logo span { color: var(--gold); }
+.footer-brand p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.9;
+  max-width: 260px;
+}
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.75rem;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col h4 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+}
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-col ul li a,
+.footer-col ul li span {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.35);
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+.footer-col ul li a:hover,
+.footer-col ul li span:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 30px;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-bottom p {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   ══════════════ PROJECTS PAGE ══════════════
+   ============================================================ */
+.page-hero {
+  height: 420px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6% 60px;
+  overflow: hidden;
+  margin-top: 0;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.8), rgba(13,13,13,0.3));
+}
+.page-hero-content {
+  position: relative;
+  z-index: 1;
+}
+.page-hero-content .section-label { color: var(--gold); }
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+/* FILTER BAR */
+.filter-bar {
+  padding: 40px 6%;
+  background: var(--off-white);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 10;
+  border-bottom: 1px solid var(--beige);
+}
+.filter-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-right: 8px;
+}
+.filter-btn {
+  padding: 8px 20px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--beige-dark);
+  color: var(--mid-gray);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--white);
+}
+
+/* PROJECTS GALLERY */
+.projects-gallery {
+  padding: 60px 6% 120px;
+  background: var(--white);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--beige);
+}
+.gallery-item-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.gallery-item:hover .gallery-item-img { transform: scale(1.07); }
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.9) 0%, rgba(13,13,13,0.1) 60%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+}
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+.gallery-item-cat {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.gallery-item-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.gallery-item-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+  width: fit-content;
+}
+
+/* ============================================================
+   ══════════════ PROJECT DETAIL PAGE ══════════════
+   ============================================================ */
+.project-banner {
+  height: 70vh;
+  min-height: 500px;
+  position: relative;
+  overflow: hidden;
+}
+.project-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.7), rgba(13,13,13,0.2));
+}
+.project-banner-info {
+  position: absolute;
+  bottom: 60px;
+  left: 6%; right: 6%;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.project-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--white);
+}
+.project-meta-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.meta-pill {
+  padding: 6px 16px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.project-detail-body {
+  padding: 80px 6%;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 60px;
+  background: var(--white);
+}
+.project-description {
+  font-size: 1rem;
+  color: var(--mid-gray);
+  line-height: 2;
+  margin-bottom: 40px;
+}
+.project-description p { margin-bottom: 1.2rem; }
+.project-description p:first-child {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.project-sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+.project-details-card {
+  background: var(--off-white);
+  padding: 36px;
+  margin-bottom: 24px;
+}
+.project-details-card h4 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 20px;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--beige);
+  font-size: 0.82rem;
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-row .label { color: var(--mid-gray); }
+.detail-row .value { font-weight: 600; color: var(--charcoal); }
+
+/* GALLERY LIGHTBOX */
+.image-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 40px 0;
+}
+.image-gallery-item {
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.image-gallery-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.image-gallery-item:first-child {
+  grid-column: span 2;
+}
+.image-gallery-item:first-child img { height: 320px; }
+.image-gallery-item:hover img { transform: scale(1.05); }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+.lightbox-close {
+  position: absolute;
+  top: 24px; right: 32px;
+  color: rgba(255,255,255,0.6);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  background: none;
+  border: none;
+  line-height: 1;
+}
+.lightbox-close:hover { color: var(--gold); }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  width: 50px; height: 50px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 1.2rem;
+}
+.lightbox-nav:hover { background: var(--gold); border-color: var(--gold); }
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+
+/* BEFORE/AFTER SLIDER */
+.before-after-section {
+  margin: 60px 0;
+}
+.ba-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.ba-subtitle {
+  font-size: 0.82rem;
+  color: var(--mid-gray);
+  margin-bottom: 24px;
+}
+.ba-container {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+}
+.ba-before,
+.ba-after {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ba-after {
+  clip-path: inset(0 50% 0 0);
+}
+.ba-before img,
+.ba-after img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ba-label {
+  position: absolute;
+  bottom: 20px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: white;
+  background: rgba(0,0,0,0.5);
+  padding: 5px 12px;
+  backdrop-filter: blur(4px);
+}
+.ba-before .ba-label { left: 16px; }
+.ba-after .ba-label { right: 16px; }
+.ba-handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--white);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ba-handle-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  font-size: 1rem;
+  color: var(--charcoal);
+}
+
+/* ============================================================
+   ══════════════ SERVICES PAGE ══════════════
+   ============================================================ */
+.services-page-grid {
+  padding: 80px 6% 120px;
+  background: var(--white);
+}
+.services-page-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+}
+.service-full-card {
+  background: var(--off-white);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background var(--transition);
+  position: relative;
+}
+.service-full-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform var(--transition);
+}
+.service-full-card:hover::after { transform: scaleY(1); }
+.service-full-card:hover { background: var(--white); }
+.service-card-img {
+  height: 260px;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+.service-full-card:hover .service-card-img { transform: scale(1.05); }
+.service-card-body {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.service-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+.service-card-body p {
+  font-size: 0.82rem;
+  color: var(--mid-gray);
+  line-height: 1.8;
+  flex: 1;
+  margin-bottom: 20px;
+}
+.service-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.tag {
+  padding: 4px 12px;
+  border: 1px solid var(--beige-dark);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+}
+
+/* ============================================================
+   ══════════════ SERVICE DETAIL PAGE ══════════════
+   ============================================================ */
+.service-detail-body {
+  padding: 80px 6%;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 80px;
+  background: var(--white);
+}
+.service-detail-intro {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+.service-detail-text {
+  font-size: 0.9rem;
+  color: var(--mid-gray);
+  line-height: 2;
+  margin-bottom: 1.5rem;
+}
+
+/* PROCESS STEPS */
+.process-section {
+  padding: 80px 6%;
+  background: var(--off-white);
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 60px;
+}
+.process-step {
+  text-align: center;
+  position: relative;
+}
+.process-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -16px;
+  top: 24px;
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+.step-num {
+  width: 56px; height: 56px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--gold);
+  margin: 0 auto 20px;
+  transition: all var(--transition);
+}
+.process-step:hover .step-num {
+  background: var(--gold);
+  color: var(--white);
+}
+.process-step h4 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: var(--charcoal);
+}
+.process-step p {
+  font-size: 0.78rem;
+  color: var(--mid-gray);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   ══════════════ ABOUT PAGE ══════════════
+   ============================================================ */
+.about-story {
+  padding: 100px 6%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  background: var(--white);
+}
+.about-story-text .section-subtitle { max-width: 100%; }
+.about-quote {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--charcoal);
+  border-left: 3px solid var(--gold);
+  padding-left: 24px;
+  margin: 32px 0;
+}
+.about-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  height: 560px;
+}
+.about-img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.about-img:first-child { grid-row: span 2; }
+
+/* FOUNDER */
+.founder-section {
+  padding: 100px 6%;
+  background: var(--charcoal);
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.founder-img-wrap {
+  position: relative;
+}
+.founder-img {
+  width: 100%;
+  height: 580px;
+  object-fit: cover;
+  object-position: top;
+}
+.founder-accent-box {
+  position: absolute;
+  bottom: -20px; right: -20px;
+  padding: 28px 32px;
+  background: var(--gold);
+}
+.founder-accent-box p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--white);
+}
+.founder-content .section-label { color: var(--gold); }
+.founder-name {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.founder-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.founder-bio {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 2;
+  margin-bottom: 1.5rem;
+}
+.founder-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+.credential {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+}
+.credential::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ACHIEVEMENTS */
+.achievements {
+  padding: 100px 6%;
+  background: var(--white);
+}
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+}
+.achievement-card {
+  background: var(--off-white);
+  padding: 48px 36px;
+  transition: background var(--transition);
+}
+.achievement-card:hover { background: var(--beige); }
+.achievement-year {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.achievement-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 10px;
+}
+.achievement-card p {
+  font-size: 0.8rem;
+  color: var(--mid-gray);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   ══════════════ CONTACT PAGE ══════════════
+   ============================================================ */
+.contact-page {
+  padding: 100px 6%;
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.contact-info h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+.contact-info p {
+  font-size: 0.88rem;
+  color: var(--mid-gray);
+  line-height: 2;
+  margin-bottom: 2.5rem;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.contact-detail-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.contact-icon {
+  width: 44px; height: 44px;
+  border: 1px solid var(--beige-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.contact-detail-item h4 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 4px;
+}
+.contact-detail-item p {
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  margin-bottom: 0;
+}
+.wa-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: #25D366;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 32px;
+  transition: background var(--transition);
+  cursor: pointer;
+}
+.wa-contact-btn:hover { background: #1da855; }
+.wa-contact-btn svg { width: 20px; height: 20px; fill: white; }
+
+/* CONTACT FORM */
+.contact-form-wrap {
+  background: var(--off-white);
+  padding: 48px;
+}
+.form-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: var(--charcoal);
+}
+.form-subtitle {
+  font-size: 0.82rem;
+  color: var(--mid-gray);
+  margin-bottom: 32px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--white);
+  border: 1px solid var(--beige-dark);
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.form-submit p {
+  font-size: 0.72rem;
+  color: var(--light-gray);
+}
+
+/* MAP */
+.map-section {
+  height: 400px;
+  background: var(--beige);
+  overflow: hidden;
+  position: relative;
+}
+.map-section iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(30%) contrast(1.05);
+}
+.map-overlay-tag {
+  position: absolute;
+  top: 30px; left: 6%;
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 12px 20px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.map-overlay-tag span { color: var(--gold); }
+
+/* FORM SUCCESS */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px;
+}
+.form-success.show { display: block; }
+.form-success-icon {
+  width: 64px; height: 64px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+}
+.form-success h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.form-success p {
+  font-size: 0.85rem;
+  color: var(--mid-gray);
+}
+
+/* BACK BUTTON */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  padding: 16px 6%;
+  background: var(--off-white);
+  cursor: pointer;
+  border-bottom: 1px solid var(--beige);
+  transition: color var(--transition-fast);
+  margin-top: var(--nav-height);
+}
+.back-btn:hover { color: var(--gold); }
+
+/* BREADCRUMB */
+.breadcrumb {
+  padding: 16px 6%;
+  background: var(--off-white);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--mid-gray);
+  border-bottom: 1px solid var(--beige);
+  margin-top: var(--nav-height);
+}
+.breadcrumb span { color: var(--light-gray); }
+.breadcrumb a {
+  color: var(--mid-gray);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+.breadcrumb a:hover { color: var(--gold); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  .project-card:nth-child(1) { grid-column: span 2; }
+  .project-card:nth-child(2),
+  .project-card:nth-child(3),
+  .project-card:nth-child(4),
+  .project-card:nth-child(5) { grid-column: span 1; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .services-page-list { grid-template-columns: 1fr; }
+  .service-full-card { grid-template-columns: 220px 1fr; }
+}
+
+@media (max-width: 900px) {
+  :root { --nav-height: 70px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .section-why {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .why-image-accent { right: 0; }
+  .why-badge { left: 0; }
+  .section-stats { grid-template-columns: repeat(2, 1fr); }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .process-step::after { display: none; }
+  .about-story { grid-template-columns: 1fr; gap: 50px; }
+  .about-images { height: 400px; }
+  .founder-section { grid-template-columns: 1fr; }
+  .founder-img { height: 400px; }
+  .achievements-grid { grid-template-columns: 1fr 1fr; }
+  .contact-page { grid-template-columns: 1fr; }
+  .project-detail-body { grid-template-columns: 1fr; }
+  .project-sidebar { position: static; }
+  .service-detail-body { grid-template-columns: 1fr; }
+  .project-banner-info { flex-direction: column; gap: 20px; }
+}
+
+@media (max-width: 680px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .section-stats { grid-template-columns: 1fr 1fr; }
+  .achievements-grid { grid-template-columns: 1fr; }
+  .services-page-list { grid-template-columns: 1fr; }
+  .service-full-card { grid-template-columns: 1fr; }
+  .service-card-img { height: 200px; }
+  .image-gallery-grid { grid-template-columns: 1fr 1fr; }
+  .image-gallery-item:first-child { grid-column: span 2; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form-wrap { padding: 28px; }
+  .process-steps { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .cta-actions { flex-direction: column; align-items: center; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar" class="transparent">
+  <div class="nav-logo" onclick="showPage('home')">MAIS<span>O</span>N</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active">Home</a>
+    <a onclick="showPage('projects')">Projects</a>
+    <a onclick="showPage('services')">Services</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('contact')" class="nav-cta">Get Consultation</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home'); closeMobileMenu()">Home</a>
+  <a onclick="showPage('projects'); closeMobileMenu()">Projects</a>
+  <a onclick="showPage('services'); closeMobileMenu()">Services</a>
+  <a onclick="showPage('about'); closeMobileMenu()">About Us</a>
+  <a onclick="showPage('contact'); closeMobileMenu()">Contact</a>
+</div>
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+<!-- STICKY WHATSAPP -->
+<div class="sticky-wa">
+  <div class="sticky-wa-tooltip">Chat on WhatsApp</div>
+  <div class="sticky-wa-btn" onclick="window.open('https://wa.me/919999999999?text=Hello%2C%20I%20am%20interested%20in%20interior%20design%20services', '_blank')">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">‹</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">›</button>
+</div>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-label">Award-Winning Interior Design Studio</div>
+      <h1 class="hero-title">Where Space<br>Becomes <em>Art</em></h1>
+      <p class="hero-desc">We craft living environments that balance beauty, function, and soul. Every detail considered. Every space transformed.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('projects')">
+          <span>Explore Our Work</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline btn-outline-light" onclick="showPage('contact')">
+          <span>Book Consultation</span>
+        </button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-item">Residential Design <span class="dot"></span></div>
+      <div class="ticker-item">Commercial Interiors <span class="dot"></span></div>
+      <div class="ticker-item">Luxury Renovation <span class="dot"></span></div>
+      <div class="ticker-item">Space Planning <span class="dot"></span></div>
+      <div class="ticker-item">Furniture Curation <span class="dot"></span></div>
+      <div class="ticker-item">Architectural Detailing <span class="dot"></span></div>
+      <div class="ticker-item">Lighting Design <span class="dot"></span></div>
+      <div class="ticker-item">Color Consultation <span class="dot"></span></div>
+      <div class="ticker-item">Residential Design <span class="dot"></span></div>
+      <div class="ticker-item">Commercial Interiors <span class="dot"></span></div>
+      <div class="ticker-item">Luxury Renovation <span class="dot"></span></div>
+      <div class="ticker-item">Space Planning <span class="dot"></span></div>
+      <div class="ticker-item">Furniture Curation <span class="dot"></span></div>
+      <div class="ticker-item">Architectural Detailing <span class="dot"></span></div>
+      <div class="ticker-item">Lighting Design <span class="dot"></span></div>
+      <div class="ticker-item">Color Consultation <span class="dot"></span></div>
+    </div>
+  </div>
+
+  <!-- FEATURED PROJECTS -->
+  <section class="section-featured">
+    <div class="section-header">
+      <div>
+        <div class="section-label reveal">Selected Work</div>
+        <h2 class="section-title reveal reveal-delay-1">Projects That<br><em>Define Spaces</em></h2>
+      </div>
+      <button class="btn-outline reveal reveal-delay-2" onclick="showPage('projects')">
+        <span>View All Projects</span>
+      </button>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal" onclick="showProjectDetail('penthouse')">
+        <img class="project-card-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="The Whitmore Penthouse">
+        <div class="project-card-overlay"></div>
+        <div class="project-card-info">
+          <div class="project-card-cat">Residential · Mumbai</div>
+          <div class="project-card-title">The Whitmore Penthouse</div>
+          <div class="project-card-link">View Project →</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-1" onclick="showProjectDetail('studio')">
+        <img class="project-card-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80" alt="Studio Noir">
+        <div class="project-card-overlay"></div>
+        <div class="project-card-info">
+          <div class="project-card-cat">Commercial · Delhi</div>
+          <div class="project-card-title">Studio Noir</div>
+          <div class="project-card-link">View Project →</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-2" onclick="showProjectDetail('villa')">
+        <img class="project-card-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Villa Soleil">
+        <div class="project-card-overlay"></div>
+        <div class="project-card-info">
+          <div class="project-card-cat">Residential · Goa</div>
+          <div class="project-card-title">Villa Soleil</div>
+          <div class="project-card-link">View Project →</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-1" onclick="showProjectDetail('office')">
+        <img class="project-card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Atelier Office">
+        <div class="project-card-overlay"></div>
+        <div class="project-card-info">
+          <div class="project-card-cat">Office · Bangalore</div>
+          <div class="project-card-title">Atelier Office</div>
+          <div class="project-card-link">View Project →</div>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-2" onclick="showProjectDetail('apartment')">
+        <img class="project-card-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80" alt="The Azure Apartment">
+        <div class="project-card-overlay"></div>
+        <div class="project-card-info">
+          <div class="project-card-cat">Residential · Hyderabad</div>
+          <div class="project-card-title">The Azure Apartment</div>
+          <div class="project-card-link">View Project →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="section-services">
+    <div class="section-header">
+      <div>
+        <div class="section-label reveal">What We Offer</div>
+        <h2 class="section-title reveal reveal-delay-1">Comprehensive<br><em>Design Services</em></h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card-mini reveal" onclick="showServiceDetail('residential')">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 20L24 8L40 20V40H30V28H18V40H8V20Z"/>
+        </svg>
+        <h3>Residential Design</h3>
+        <p>Bespoke home interiors that reflect your personality, lifestyle, and aspirations. From concept to completion.</p>
+        <div class="arrow-link">Explore →</div>
+      </div>
+      <div class="service-card-mini reveal reveal-delay-1" onclick="showServiceDetail('commercial')">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="6" y="10" width="36" height="32" rx="1"/>
+          <path d="M16 42V28h16v14M6 20h36"/>
+        </svg>
+        <h3>Commercial Spaces</h3>
+        <p>Brand-aligned office, retail, and hospitality interiors that create memorable experiences for clients and teams.</p>
+        <div class="arrow-link">Explore →</div>
+      </div>
+      <div class="service-card-mini reveal reveal-delay-2" onclick="showServiceDetail('renovation')">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 38L38 10M22 10h16v16"/>
+          <circle cx="14" cy="34" r="6"/>
+        </svg>
+        <h3>Luxury Renovation</h3>
+        <p>Transformative renovations that honor existing architecture while introducing contemporary elegance and function.</p>
+        <div class="arrow-link">Explore →</div>
+      </div>
+      <div class="service-card-mini reveal reveal-delay-3" onclick="showServiceDetail('furniture')">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="8" y="22" width="32" height="10" rx="2"/>
+          <path d="M14 32v8M34 32v8M10 22v-4a4 4 0 018 0v4M30 22v-4a4 4 0 018 0v4"/>
+        </svg>
+        <h3>Furniture Curation</h3>
+        <p>Handpicked furniture pieces from global artisans and luxury brands, perfectly tailored to your space.</p>
+        <div class="arrow-link">Explore →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section-why">
+    <div class="why-image-wrap reveal">
+      <img class="why-image-main" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Our Studio">
+      <img class="why-image-accent" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=500&q=80" alt="Detail">
+      <div class="why-badge">
+        <div class="why-badge-num">15+</div>
+        <div class="why-badge-text">Years of<br>Excellence</div>
+      </div>
+    </div>
+    <div class="why-content">
+      <div class="section-label reveal">Why Maison</div>
+      <h2 class="section-title reveal reveal-delay-1" style="color:var(--white)">Design That<br><em>Tells Your Story</em></h2>
+      <div class="why-list">
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-item-num">01</div>
+          <div class="why-item-content">
+            <h4>Tailored to Perfection</h4>
+            <p>No templates. No shortcuts. Every project begins with deep listening and ends with a space that is uniquely yours.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-item-num">02</div>
+          <div class="why-item-content">
+            <h4>End-to-End Execution</h4>
+            <p>From moodboarding to final installation, we manage every detail so you enjoy a seamless, stress-free experience.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <div class="why-item-num">03</div>
+          <div class="why-item-content">
+            <h4>Trusted Craftsmanship</h4>
+            <p>We partner with skilled artisans and premium vendors across India and Europe to ensure exceptional quality.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-4">
+          <div class="why-item-num">04</div>
+          <div class="why-item-content">
+            <h4>On Time. On Budget.</h4>
+            <p>We respect your investment. Our transparent pricing and project timelines mean no surprises, only delight.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="section-stats">
+    <div class="stat-item reveal">
+      <div class="stat-num">350<span>+</span></div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num">15<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num">24<span>+</span></div>
+      <div class="stat-label">Design Awards</div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-testimonials">
+    <div class="section-header" style="justify-content:center; text-align:center;">
+      <div>
+        <div class="section-label reveal" style="justify-content:center">Client Stories</div>
+        <h2 class="section-title reveal reveal-delay-1">What Our Clients Say</h2>
+      </div>
+    </div>
+    <div class="testimonials-wrap reveal">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <div class="testimonial-quote">Working with Maison completely transformed how I feel about my home. They listened to everything and delivered something so far beyond what I imagined. It feels like the home I never knew I always wanted.</div>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80" alt="Priya Sharma">
+            <div class="testimonial-name">Priya Sharma</div>
+            <div class="testimonial-role">Penthouse Owner, Mumbai</div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <div class="testimonial-quote">The attention to detail is extraordinary. Every corner, every fabric, every light fitting was carefully considered. Our office now reflects exactly who we are as a brand and our team absolutely loves working in it.</div>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="Rahul Mehra">
+            <div class="testimonial-name">Rahul Mehra</div>
+            <div class="testimonial-role">Founder, Mehra Ventures</div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <div class="testimonial-quote">I've hired interior designers before, but none came close to this experience. Maison truly understands luxury — they understand restraint, balance, and how to make a space feel effortlessly elegant without being cold.</div>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80" alt="Aisha Kapoor">
+            <div class="testimonial-name">Aisha Kapoor</div>
+            <div class="testimonial-role">Interior Enthusiast, Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-nav">
+        <div class="t-arrow" onclick="prevTestimonial()">‹</div>
+        <div class="t-dot active" onclick="goToTestimonial(0)"></div>
+        <div class="t-dot" onclick="goToTestimonial(1)"></div>
+        <div class="t-dot" onclick="goToTestimonial(2)"></div>
+        <div class="t-arrow" onclick="nextTestimonial()">›</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-cta">
+    <div class="cta-line"></div>
+    <div class="cta-label reveal">Begin Your Journey</div>
+    <h2 class="cta-title reveal reveal-delay-1">Ready to Transform<br><em>Your Space?</em></h2>
+    <p class="cta-subtitle reveal reveal-delay-2">Book a complimentary 30-minute consultation with our lead designer to discuss your vision, budget, and timeline.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <button class="btn-primary" onclick="showPage('contact')">
+        <span>Book Free Consultation</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-outline btn-outline-light" onclick="showPage('projects')">
+        <span>View Our Portfolio</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">MAIS<span>O</span>N</div>
+        <p>Creating extraordinary living and working environments since 2009. We believe every space has a story waiting to be told.</p>
+        <div class="footer-socials">
+          <div class="social-btn" title="Instagram">IG</div>
+          <div class="social-btn" title="Pinterest">PI</div>
+          <div class="social-btn" title="LinkedIn">IN</div>
+          <div class="social-btn" title="Houzz">HZ</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('projects')">Projects</a></li>
+          <li><a onclick="showPage('services')">Services</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><span onclick="showServiceDetail('residential')">Residential Design</span></li>
+          <li><span onclick="showServiceDetail('commercial')">Commercial Spaces</span></li>
+          <li><span onclick="showServiceDetail('renovation')">Luxury Renovation</span></li>
+          <li><span onclick="showServiceDetail('furniture')">Furniture Curation</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span>14 Pedder Road, Mumbai 400 026</span></li>
+          <li><span>+91 98200 12345</span></li>
+          <li><span>hello@maisondesign.in</span></li>
+          <li><span>Mon–Sat: 10am – 7pm</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Maison Design Studio. All rights reserved.</p>
+      <p>Crafted with care in Mumbai, India</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PROJECTS PAGE
+     ============================================================ -->
+<div id="page-projects" class="page">
+  <div style="margin-top: var(--nav-height);">
+    <div class="page-hero" style="height:360px;">
+      <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1400&q=80');"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="section-label">Our Portfolio</div>
+        <h1 class="page-hero-title">Every Project,<br>A Masterpiece</h1>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Filter by:</span>
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('residential', this)">Residential</button>
+      <button class="filter-btn" onclick="filterProjects('commercial', this)">Commercial</button>
+      <button class="filter-btn" onclick="filterProjects('office', this)">Office</button>
+      <button class="filter-btn" onclick="filterProjects('hospitality', this)">Hospitality</button>
+    </div>
+
+    <div class="projects-gallery">
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item reveal" data-cat="residential" onclick="showProjectDetail('penthouse')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="The Whitmore Penthouse">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Residential · Mumbai</div>
+            <div class="gallery-item-title">The Whitmore Penthouse</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" data-cat="commercial" onclick="showProjectDetail('studio')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80" alt="Studio Noir">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Commercial · Delhi</div>
+            <div class="gallery-item-title">Studio Noir</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-cat="residential" onclick="showProjectDetail('villa')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Villa Soleil">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Residential · Goa</div>
+            <div class="gallery-item-title">Villa Soleil</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-cat="office" onclick="showProjectDetail('office')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Atelier Office">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Office · Bangalore</div>
+            <div class="gallery-item-title">Atelier Office</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" data-cat="residential" onclick="showProjectDetail('apartment')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="The Azure Apartment">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Residential · Hyderabad</div>
+            <div class="gallery-item-title">The Azure Apartment</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-cat="hospitality" onclick="showProjectDetail('hotel')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="The Meridian Hotel Suite">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Hospitality · Jaipur</div>
+            <div class="gallery-item-title">The Meridian Suite</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-cat="commercial" onclick="showProjectDetail('boutique')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=700&q=80" alt="Le Ciel Boutique">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Retail · Mumbai</div>
+            <div class="gallery-item-title">Le Ciel Boutique</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" data-cat="residential" onclick="showProjectDetail('cottage')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="The Heritage Cottage">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Residential · Ooty</div>
+            <div class="gallery-item-title">The Heritage Cottage</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-cat="office" onclick="showProjectDetail('cowork')">
+          <img class="gallery-item-img" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700&q=80" alt="Luminary Co-Work">
+          <div class="gallery-item-overlay">
+            <div class="gallery-item-cat">Office · Pune</div>
+            <div class="gallery-item-title">Luminary Co-Work</div>
+            <div class="gallery-item-btn">View Project →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (Projects) -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">MAIS<span>O</span>N</div>
+        <p>Creating extraordinary living and working environments since 2009.</p>
+        <div class="footer-socials">
+          <div class="social-btn">IG</div>
+          <div class="social-btn">PI</div>
+          <div class="social-btn">IN</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('projects')">Projects</a></li>
+          <li><a onclick="showPage('services')">Services</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span>14 Pedder Road, Mumbai 400 026</span></li>
+          <li><span>+91 98200 12345</span></li>
+          <li><span>hello@maisondesign.in</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><span>@maisondesignstudio</span></li>
+          <li><span>Maison Design on Pinterest</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Maison Design Studio. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PROJECT DETAIL PAGE
+     ============================================================ -->
+<div id="page-project-detail" class="page">
+  <div style="margin-top: var(--nav-height);" id="projectDetailContent">
+    <!-- Dynamically populated -->
+  </div>
+</div>
+
+<!-- ============================================================
+     SERVICES PAGE
+     ============================================================ -->
+<div id="page-services" class="page">
+  <div style="margin-top: var(--nav-height);">
+    <div class="page-hero" style="height:360px;">
+      <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400&q=80');"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="section-label">What We Do</div>
+        <h1 class="page-hero-title">Design Services<br>Built Around You</h1>
+      </div>
+    </div>
+
+    <div class="services-page-grid">
+      <div class="section-label reveal">Our Expertise</div>
+      <h2 class="section-title reveal reveal-delay-1">A Full Suite of<br><em>Design Solutions</em></h2>
+      <p class="section-subtitle reveal reveal-delay-2" style="margin-bottom:0">Whether you're furnishing a single room or designing a commercial landmark, our team brings expertise, passion, and precision to every project.</p>
+      <div class="services-page-list">
+        <div class="service-full-card reveal" onclick="showServiceDetail('residential')">
+          <img class="service-card-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Residential">
+          <div class="service-card-body">
+            <div>
+              <div class="section-label" style="margin-bottom:8px;">Residential</div>
+              <h3>Home & Apartment Design</h3>
+              <p>Complete interiors for villas, apartments, penthouses, and vacation homes. We blend aesthetics with functionality for spaces that truly feel like home.</p>
+              <div class="service-tags">
+                <span class="tag">Living Spaces</span>
+                <span class="tag">Kitchens</span>
+                <span class="tag">Bedrooms</span>
+                <span class="tag">Bathrooms</span>
+              </div>
+            </div>
+            <div class="arrow-link" style="margin-top:20px">Learn More →</div>
+          </div>
+        </div>
+        <div class="service-full-card reveal reveal-delay-1" onclick="showServiceDetail('commercial')">
+          <img class="service-card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Commercial">
+          <div class="service-card-body">
+            <div>
+              <div class="section-label" style="margin-bottom:8px;">Commercial</div>
+              <h3>Commercial & Retail Spaces</h3>
+              <p>Brand-driven environments for offices, showrooms, restaurants, and hotels. We design spaces that work hard and look extraordinary.</p>
+              <div class="service-tags">
+                <span class="tag">Offices</span>
+                <span class="tag">Retail</span>
+                <span class="tag">Restaurants</span>
+                <span class="tag">Hotels</span>
+              </div>
+            </div>
+            <div class="arrow-link" style="margin-top:20px">Learn More →</div>
+          </div>
+        </div>
+        <div class="service-full-card reveal" onclick="showServiceDetail('renovation')">
+          <img class="service-card-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Renovation">
+          <div class="service-card-body">
+            <div>
+              <div class="section-label" style="margin-bottom:8px;">Renovation</div>
+              <h3>Luxury Renovation & Refresh</h3>
+              <p>Breathing new life into existing spaces with thoughtful updates, structural changes, and curated new elements that elevate the whole.</p>
+              <div class="service-tags">
+                <span class="tag">Full Renovation</span>
+                <span class="tag">Room Refresh</span>
+                <span class="tag">Heritage</span>
+              </div>
+            </div>
+            <div class="arrow-link" style="margin-top:20px">Learn More →</div>
+          </div>
+        </div>
+        <div class="service-full-card reveal reveal-delay-1" onclick="showServiceDetail('furniture')">
+          <img class="service-card-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Furniture">
+          <div class="service-card-body">
+            <div>
+              <div class="section-label" style="margin-bottom:8px;">Curation</div>
+              <h3>Furniture & Art Curation</h3>
+              <p>Expertly sourced furniture, lighting, textiles, and art from our global network of artisans, galleries, and luxury brands.</p>
+              <div class="service-tags">
+                <span class="tag">Furniture</span>
+                <span class="tag">Lighting</span>
+                <span class="tag">Art</span>
+                <span class="tag">Textiles</span>
+              </div>
+            </div>
+            <div class="arrow-link" style="margin-top:20px">Learn More →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process Section -->
+    <div class="process-section">
+      <div class="section-label reveal">How We Work</div>
+      <h2 class="section-title reveal reveal-delay-1">Our Design <em>Process</em></h2>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-num">1</div>
+          <h4>Discovery Call</h4>
+          <p>We begin with a deep conversation about your vision, lifestyle, preferences, and budget to establish a clear creative brief.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-num">2</div>
+          <h4>Concept Design</h4>
+          <p>Our team develops mood boards, space plans, and 3D visualisations to bring your concept to life before a single nail is hammered.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-num">3</div>
+          <h4>Execution</h4>
+          <p>We manage all contractors, deliveries, and installations with precision — keeping you informed at every milestone.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <div class="step-num">4</div>
+          <h4>Handover</h4>
+          <p>Your finished space is revealed with every detail in place, complete with a full walkthrough and post-completion support.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="section-cta">
+      <div class="cta-label">Get Started</div>
+      <h2 class="cta-title">Let's Create<br><em>Something Remarkable</em></h2>
+      <p class="cta-subtitle">Every great space starts with a conversation. Tell us about your project and we'll get back within 24 hours.</p>
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="showPage('contact')">
+          <span>Start Your Project</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">MAIS<span>O</span>N</div>
+          <p>Creating extraordinary environments since 2009.</p>
+          <div class="footer-socials">
+            <div class="social-btn">IG</div>
+            <div class="social-btn">PI</div>
+            <div class="social-btn">IN</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('projects')">Projects</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('about')">About Us</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><span>14 Pedder Road, Mumbai 400 026</span></li>
+            <li><span>+91 98200 12345</span></li>
+            <li><span>hello@maisondesign.in</span></li>
+          </ul>
+        </div>
+        <div class="footer-col"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Maison Design Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================
+     SERVICE DETAIL PAGE
+     ============================================================ -->
+<div id="page-service-detail" class="page">
+  <div style="margin-top: var(--nav-height);" id="serviceDetailContent">
+    <!-- Dynamically populated -->
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT PAGE
+     ============================================================ -->
+<div id="page-about" class="page">
+  <div style="margin-top: var(--nav-height);">
+    <div class="page-hero" style="height:380px;">
+      <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1616137466211-f939a420be84?w=1400&q=80');"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="section-label">Our Story</div>
+        <h1 class="page-hero-title">More Than Design —<br>A Philosophy of Living</h1>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <div class="about-story">
+      <div class="about-story-text">
+        <div class="section-label reveal">Who We Are</div>
+        <h2 class="section-title reveal reveal-delay-1">Born From a <em>Passion</em><br>for Beautiful Spaces</h2>
+        <div class="divider-gold reveal reveal-delay-2"></div>
+        <blockquote class="about-quote reveal reveal-delay-2">
+          "A room should never allow the eye to settle in one place. It should smile at you and create fantasy."
+        </blockquote>
+        <p class="section-subtitle reveal reveal-delay-3" style="max-width:100%">
+          Founded in 2009 by award-winning designer Arjun Maison, our studio began with a single conviction: that thoughtful design has the power to change how we live, work, and feel. What started as a boutique practice in South Mumbai has grown into one of India's most respected interior design studios, with projects spanning residences, offices, retail spaces, and boutique hotels.
+        </p>
+        <br>
+        <p class="section-subtitle reveal reveal-delay-4" style="max-width:100%">
+          Our team of fifteen designers, architects, and project managers brings together diverse perspectives and deep expertise. Yet our approach remains rooted in the same principle: that exceptional design is not about style or trend, but about understanding people — and creating spaces that serve, inspire, and delight them every single day.
+        </p>
+        <br>
+        <button class="btn-outline reveal" onclick="showPage('contact')" style="margin-top:8px"><span>Work With Us</span></button>
+      </div>
+      <div class="about-images reveal reveal-delay-2">
+        <img class="about-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&q=80" alt="Studio">
+        <img class="about-img" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&q=80" alt="Project">
+        <img class="about-img" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80" alt="Detail">
+      </div>
+    </div>
+
+    <!-- FOUNDER -->
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <img class="founder-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Arjun Maison">
+        <div class="founder-accent-box">
+          <p>"Design is not decoration.<br>It is a conversation."</p>
+        </div>
+      </div>
+      <div class="founder-content">
+        <div class="section-label reveal">Meet the Founder</div>
+        <h2 class="founder-name reveal reveal-delay-1">Arjun Maison</h2>
+        <div class="founder-title reveal reveal-delay-1">Principal Designer & Creative Director</div>
+        <p class="founder-bio reveal reveal-delay-2">
+          Arjun studied architecture at the Sir J.J. School of Art, Mumbai, before completing his postgraduate studies at the Royal College of Art in London. His work is defined by a deep respect for materiality, light, and human experience.
+        </p>
+        <p class="founder-bio reveal reveal-delay-3">
+          With over two decades of practice, Arjun has led landmark projects across India, the UAE, and Singapore. His philosophy is simple: design should serve the people who inhabit the space, not the other way around.
+        </p>
+        <div class="founder-credentials reveal reveal-delay-4">
+          <div class="credential">B.Arch, Sir J.J. School of Art, Mumbai</div>
+          <div class="credential">M.Des, Royal College of Art, London</div>
+          <div class="credential">Fellow, Institute of Indian Interior Designers</div>
+          <div class="credential">AD100 India — Architectural Digest, 2022 & 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="achievements">
+      <div class="section-label reveal">Recognition</div>
+      <h2 class="section-title reveal reveal-delay-1">Awards & <em>Accolades</em></h2>
+      <div class="achievements-grid">
+        <div class="achievement-card reveal">
+          <div class="achievement-year">2024</div>
+          <h3>AD100 India</h3>
+          <p>Featured on Architectural Digest's prestigious list of India's top 100 designers for the second consecutive year.</p>
+        </div>
+        <div class="achievement-card reveal reveal-delay-1">
+          <div class="achievement-year">2023</div>
+          <h3>ELLE Décor A-List</h3>
+          <p>Recognised by ELLE Décor India among the top design studios shaping the future of Indian interior design.</p>
+        </div>
+        <div class="achievement-card reveal reveal-delay-2">
+          <div class="achievement-year">2022</div>
+          <h3>Best Luxury Residential</h3>
+          <p>Won gold at the IIID Design Excellence Awards for The Whitmore Penthouse project in South Mumbai.</p>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-year">2021</div>
+          <h3>Commercial Design of the Year</h3>
+          <p>Asia Pacific Property Awards — Commercial Interior Design (India) for the Atelier Office, Bangalore.</p>
+        </div>
+        <div class="achievement-card reveal reveal-delay-1">
+          <div class="achievement-year">2019</div>
+          <h3>Hospitality Interior Award</h3>
+          <p>Recognised at the Hospitality Design Awards for the Meridian Suite renovation in Jaipur.</p>
+        </div>
+        <div class="achievement-card reveal reveal-delay-2">
+          <div class="achievement-year">2017</div>
+          <h3>Emerging Studio of the Year</h3>
+          <p>Honoured by the Indian Institute of Interior Designers for outstanding contribution to the design industry.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="section-stats">
+      <div class="stat-item reveal"><div class="stat-num">350<span>+</span></div><div class="stat-label">Projects Completed</div></div>
+      <div class="stat-item reveal reveal-delay-1"><div class="stat-num">15<span>+</span></div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item reveal reveal-delay-2"><div class="stat-num">98<span>%</span></div><div class="stat-label">Client Satisfaction</div></div>
+      <div class="stat-item reveal reveal-delay-3"><div class="stat-num">24<span>+</span></div><div class="stat-label">Design Awards</div></div>
+    </div>
+
+    <!-- CTA -->
+    <section class="section-cta">
+      <div class="cta-label">Join Our Story</div>
+      <h2 class="cta-title">Let's Build<br><em>Something Together</em></h2>
+      <p class="cta-subtitle">We'd love to hear about your project. Reach out for a complimentary initial consultation.</p>
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="showPage('contact')">
+          <span>Get in Touch</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline btn-outline-light" onclick="showPage('projects')">
+          <span>See Our Work</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">MAIS<span>O</span>N</div>
+          <p>Creating extraordinary environments since 2009.</p>
+          <div class="footer-socials">
+            <div class="social-btn">IG</div>
+            <div class="social-btn">PI</div>
+            <div class="social-btn">IN</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('projects')">Projects</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('about')">About Us</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><span>14 Pedder Road, Mumbai 400 026</span></li>
+            <li><span>+91 98200 12345</span></li>
+            <li><span>hello@maisondesign.in</span></li>
+          </ul>
+        </div>
+        <div class="footer-col"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Maison Design Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACT PAGE
+     ============================================================ -->
+<div id="page-contact" class="page">
+  <div style="margin-top: var(--nav-height);">
+    <div class="page-hero" style="height:320px;">
+      <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400&q=80');"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="section-label">Reach Out</div>
+        <h1 class="page-hero-title">Let's Start a<br>Conversation</h1>
+      </div>
+    </div>
+
+    <div class="contact-page">
+      <div class="contact-info">
+        <div class="section-label reveal">Contact Us</div>
+        <h2 class="reveal reveal-delay-1">We'd Love to<br>Hear From You</h2>
+        <p class="reveal reveal-delay-2">Whether you have a fully-formed project brief or just the beginning of an idea, we're here to listen and guide you towards your dream space. Our team responds to all enquiries within one business day.</p>
+        <div class="contact-details">
+          <div class="contact-detail-item reveal reveal-delay-1">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <h4>Studio Address</h4>
+              <p>14 Pedder Road, Cumballa Hill,<br>Mumbai, Maharashtra 400 026</p>
+            </div>
+          </div>
+          <div class="contact-detail-item reveal reveal-delay-2">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 98200 12345</p>
+            </div>
+          </div>
+          <div class="contact-detail-item reveal reveal-delay-3">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p>hello@maisondesign.in</p>
+            </div>
+          </div>
+          <div class="contact-detail-item reveal reveal-delay-4">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <h4>Studio Hours</h4>
+              <p>Monday – Saturday: 10:00 AM – 7:00 PM<br>Sunday: By Appointment Only</p>
+            </div>
+          </div>
+        </div>
+        <div class="wa-contact-btn reveal" onclick="window.open('https://wa.me/919820012345', '_blank')">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <div id="contactFormInner">
+          <div class="form-title">Send Us a Message</div>
+          <p class="form-subtitle">Fill in your details and we'll be in touch within 24 hours.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="fname" placeholder="Your first name">
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lname" placeholder="Your last name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+91 00000 00000">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="email" placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Type of Project</label>
+            <select id="projectType">
+              <option value="" disabled selected>Select project type</option>
+              <option>Residential — Apartment</option>
+              <option>Residential — Villa / Bungalow</option>
+              <option>Commercial — Office</option>
+              <option>Commercial — Retail</option>
+              <option>Hospitality</option>
+              <option>Renovation / Refresh</option>
+              <option>Furniture Curation Only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Approximate Budget</label>
+            <select id="budget">
+              <option value="" disabled selected>Select budget range</option>
+              <option>Under ₹15 Lakhs</option>
+              <option>₹15 – 30 Lakhs</option>
+              <option>₹30 – 60 Lakhs</option>
+              <option>₹60 Lakhs – 1 Crore</option>
+              <option>₹1 Crore+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell Us About Your Project *</label>
+            <textarea id="requirement" placeholder="Describe your space, your vision, and what you're hoping to achieve. The more detail you share, the better we can help you."></textarea>
+          </div>
+          <div class="form-submit">
+            <p>* Required fields. We never share your information.</p>
+            <button class="btn-primary" onclick="submitContactForm()">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✓</div>
+          <h3>Message Received!</h3>
+          <p>Thank you for reaching out. Our team will contact you within one business day to discuss your project.</p>
+          <br>
+          <button class="btn-outline" onclick="resetForm()"><span>Send Another Message</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-section">
+      <div class="map-overlay-tag">Our Studio — <span>14 Pedder Road, Mumbai</span></div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.8!2d72.8075!3d18.9670!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cf28b2f65bcb%3A0xa5e0c9cc46e5ce5f!2sPedder%20Rd%2C%20Mumbai%2C%20Maharashtra%20400026!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">MAIS<span>O</span>N</div>
+          <p>Creating extraordinary environments since 2009.</p>
+          <div class="footer-socials">
+            <div class="social-btn">IG</div>
+            <div class="social-btn">PI</div>
+            <div class="social-btn">IN</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('projects')">Projects</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><span>14 Pedder Road, Mumbai 400 026</span></li>
+            <li><span>+91 98200 12345</span></li>
+            <li><span>hello@maisondesign.in</span></li>
+          </ul>
+        </div>
+        <div class="footer-col"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Maison Design Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+const pages = ['home','projects','services','about','contact','project-detail','service-detail'];
+let currentPage = 'home';
+
+function showPage(page) {
+  pages.forEach(p => {
+    const el = document.getElementById(`page-${p}`);
+    if (el) el.classList.remove('active');
+  });
+  const target = document.getElementById(`page-${page}`);
+  if (target) {
+    target.classList.add('active');
+    currentPage = page;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateNavStyle();
+    updateActiveNavLink(page);
+    setTimeout(checkReveal, 100);
+  }
+}
+
+function updateActiveNavLink(page) {
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const map = { home: 0, projects: 1, services: 2, about: 3 };
+  const links = document.querySelectorAll('.nav-links a');
+  if (map[page] !== undefined) links[map[page]].classList.add('active');
+}
+
+// ============================================================
+// NAVBAR SCROLL
+// ============================================================
+function updateNavStyle() {
+  const navbar = document.getElementById('navbar');
+  const isHome = currentPage === 'home';
+  if (isHome && window.scrollY < 80) {
+    navbar.classList.add('transparent');
+    navbar.classList.remove('scrolled');
+  } else {
+    navbar.classList.remove('transparent');
+    navbar.classList.add('scrolled');
+  }
+}
+
+window.addEventListener('scroll', updateNavStyle);
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+function checkReveal() {
+  const reveals = document.querySelectorAll('.reveal:not(.revealed)');
+  reveals.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) {
+      el.classList.add('revealed');
+    }
+  });
+}
+window.addEventListener('scroll', checkReveal);
+setTimeout(checkReveal, 200);
+
+// ============================================================
+// TESTIMONIALS SLIDER
+// ============================================================
+let testimonialIndex = 0;
+const totalTestimonials = 3;
+
+function goToTestimonial(n) {
+  testimonialIndex = n;
+  updateTestimonial();
+}
+function nextTestimonial() {
+  testimonialIndex = (testimonialIndex + 1) % totalTestimonials;
+  updateTestimonial();
+}
+function prevTestimonial() {
+  testimonialIndex = (testimonialIndex - 1 + totalTestimonials) % totalTestimonials;
+  updateTestimonial();
+}
+function updateTestimonial() {
+  const track = document.getElementById('testimonialsTrack');
+  if (track) track.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+  document.querySelectorAll('.t-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === testimonialIndex);
+  });
+}
+setInterval(nextTestimonial, 5000);
+
+// ============================================================
+// PROJECT DATA
+// ============================================================
+const projects = {
+  penthouse: {
+    title: 'The Whitmore Penthouse',
+    category: 'Residential',
+    location: 'South Mumbai, Maharashtra',
+    size: '4,200 sq ft',
+    budget: '₹2.8 Crore',
+    timeline: '11 months',
+    year: '2024',
+    banner: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=80',
+    description: `The Whitmore Penthouse represents the pinnacle of what we believe interior design can be — a space so attuned to its owner's personality and lifestyle that it becomes an extension of the self. Perched on the 32nd floor of a tower in South Mumbai, this 4,200 sq ft residence had extraordinary bones: double-height ceilings, panoramic sea views, and a wraparound terrace.
+
+Our brief was to honour the architecture while creating a home that felt warm, personal, and deeply luxurious. The client — a collector of contemporary Indian art — wanted their home to feel like a gallery that you also happen to live in.
+
+We developed a neutral palette of warm stone, aged brass, and smoked oak that let the art collection sing without competition. The living area features a bespoke sofa system in ivory boucle, with a hand-knotted Jaipur carpet anchoring the space. Custom millwork throughout — in solid walnut with brass inlay — adds richness and continuity from room to room.
+
+The primary bedroom is a study in restraint: floor-to-ceiling linen curtains filter the morning light, a custom four-poster bed in hand-blackened steel anchors the space, and a woven leather headboard adds texture without noise. The en-suite bathroom — clad entirely in bookmatched Arabescato marble — is the most theatrical room in the home.`,
+    images: [
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80',
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80',
+      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&q=80',
+    ],
+    beforeImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80',
+    afterImg: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80',
+  },
+  studio: {
+    title: 'Studio Noir',
+    category: 'Commercial',
+    location: 'Connaught Place, Delhi',
+    size: '1,800 sq ft',
+    budget: '₹85 Lakhs',
+    timeline: '5 months',
+    year: '2023',
+    banner: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1400&q=80',
+    description: `Studio Noir is the headquarters of a boutique creative agency in Delhi's commercial heart. The brief asked for a space that projected sophistication and creative energy in equal measure — a workspace that would impress visiting clients while genuinely inspiring the team who use it every day.
+
+We chose a bold palette: deep charcoal walls, polished concrete floors, and a ceiling punctuated with articulated track lighting that allows the space to shift from a calm morning working environment to a dramatic evening presentation setting.
+
+Custom acoustic panels in champagne-coloured fabric absorb sound and add warmth without introducing traditional "office" aesthetics. The boardroom features a 4-metre table in solid black granite on a brushed brass frame — a centrepiece that telegraphs authority and confidence.`,
+    images: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80',
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80',
+      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80',
+    ],
+    beforeImg: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80',
+    afterImg: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80',
+  },
+  villa: {
+    title: 'Villa Soleil',
+    category: 'Residential',
+    location: 'Assagao, North Goa',
+    size: '5,600 sq ft',
+    budget: '₹3.2 Crore',
+    timeline: '14 months',
+    year: '2023',
+    banner: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80',
+    description: `Villa Soleil is a family holiday home in the lush hills of North Goa. Set within mature mango and cashew groves, the Portuguese-colonial structure had been neglected for decades. Our task was to restore its bones with sensitivity while introducing a contemporary tropical interior that felt both relaxed and refined.
+
+Laterite stone walls were restored and sealed with limed finish. Mangalore tile floors — sourced from the original manufacturer — run throughout the ground floor. Hand-woven rattan furniture, sun-bleached linen, and custom teak joinery create a layered, organic aesthetic that references Goa's Portuguese heritage without being nostalgic.
+
+Every room opens generously to the outdoors. The double-height living room opens to a colonnade terrace overlooking the pool; the master bedroom cantilevered over the hillside captures the morning sea breeze.`,
+    images: [
+      'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80',
+    ],
+    beforeImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80',
+    afterImg: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80',
+  },
+  office: { title: 'Atelier Office', category: 'Office', location: 'Indiranagar, Bangalore', size: '3,200 sq ft', budget: '₹1.2 Crore', timeline: '7 months', year: '2022', banner: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80', description: `The Atelier Office was designed for a Bangalore-based architecture firm that wanted their workspace to embody their own values: precision, openness, and material honesty. The result is a 3,200 sq ft studio that functions as both a working environment and a gallery of their practice.\n\nWe stripped the space back to raw concrete and brick, introduced custom steel and glass partitions, and built a central "project table" — a 6m slab of reclaimed teak that serves as the studio's social and creative hub.\n\nA dedicated client presentation room features a full-height pinboard wall in natural cork alongside a curated selection of architecture books and material samples. The space telegraphs the firm's culture immediately: rigorous, collaborative, and deeply considered.`, images: ['https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80','https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80'], beforeImg: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80', afterImg: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80' },
+  apartment: { title: 'The Azure Apartment', category: 'Residential', location: 'Jubilee Hills, Hyderabad', size: '2,400 sq ft', budget: '₹90 Lakhs', timeline: '6 months', year: '2024', banner: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1400&q=80', description: `The Azure Apartment is a compact city home for a young couple in Hyderabad. Maximising every square foot without sacrificing a sense of openness was our primary challenge. We resolved this by opening the living, dining, and kitchen into a single connected space, differentiated by subtle material changes and levels.\n\nThe palette — soft blues, warm greys, aged brass, and warm oak — gives the apartment a calm, collected quality. Custom joinery throughout creates enormous storage without adding visual weight.`, images: ['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80','https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80','https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&q=80'], beforeImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80', afterImg: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=80' },
+  hotel: { title: 'The Meridian Suite', category: 'Hospitality', location: 'Civil Lines, Jaipur', size: '6 Suites', budget: '₹1.8 Crore', timeline: '8 months', year: '2021', banner: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=80', description: `The Meridian Hotel Suite renovation brought a 19th-century Jaipur haveli into the 21st century with absolute sensitivity. Working with heritage conservation guidelines, we restored original frescoes, arched doorways, and jali screens while introducing discreet modern comforts.\n\nEach of the six suites has its own distinct character — the Amber Suite in terracotta and gold; the Indigo Suite in deep blue and mirror; the Monsoon Suite in jade and pale stone — yet all share a common vocabulary of handloom textiles, block-printed linens, and custom Jaipur-sourced furniture.`, images: ['https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80'], beforeImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80', afterImg: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900&q=80' },
+  boutique: { title: 'Le Ciel Boutique', category: 'Retail', location: 'Kala Ghoda, Mumbai', size: '900 sq ft', budget: '₹55 Lakhs', timeline: '4 months', year: '2023', banner: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1400&q=80', description: `Le Ciel is a luxury accessories boutique in one of Mumbai's most design-conscious neighbourhoods. The brief: create a retail environment as coveted as the pieces it sells.\n\nWe drew inspiration from Parisian ateliers — raw plaster walls, arched niches backlit in amber, custom gilded display pedestals, and parquet floors in aged oak. The fitting room is the jewel: entirely lined in blush silk moiré with a custom brass-framed mirror that spans floor to ceiling.`, images: ['https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900&q=80','https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80'], beforeImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80', afterImg: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900&q=80' },
+  cottage: { title: 'The Heritage Cottage', category: 'Residential', location: 'Ooty, Tamil Nadu', size: '1,800 sq ft', budget: '₹65 Lakhs', timeline: '5 months', year: '2022', banner: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80', description: `A 1920s British-era cottage in the Nilgiris, restored with love. Our challenge was to modernise without erasing history.\n\nPine floorboards were sanded and left bare. Fireplaces were restored. New joinery was designed in a style sympathetic to the original — painted in Farrow & Ball's "Mole's Breath" to blend with the stone walls. New upholstery in Harris Tweed and faded floral chintz creates a quintessentially cosy hill station atmosphere.`, images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80'], beforeImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80', afterImg: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80' },
+  cowork: { title: 'Luminary Co-Work', category: 'Office', location: 'Koregaon Park, Pune', size: '4,500 sq ft', budget: '₹1.5 Crore', timeline: '6 months', year: '2024', banner: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1400&q=80', description: `Luminary is a premium co-working space designed for the creative and startup community of Pune. We set out to challenge the generic co-work aesthetic: no bright primary colours, no motivational slogans, no industrial-chic clichés.\n\nInstead, Luminary feels like a very well-designed private members' club. Rich walnut joinery, plush seating in deep forest green, and library-style reading alcoves create an environment that encourages deep focus. Event and presentation spaces are modular and fully flexible, yet still beautiful.`, images: ['https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80','https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80'], beforeImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80', afterImg: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80' },
+};
+
+// LIGHTBOX IMAGES (current project)
+let lightboxImages = [];
+let lightboxCurrent = 0;
+
+function openLightbox(images, index) {
+  lightboxImages = images;
+  lightboxCurrent = index;
+  document.getElementById('lightboxImg').src = images[index];
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+function lightboxNav(dir) {
+  lightboxCurrent = (lightboxCurrent + dir + lightboxImages.length) % lightboxImages.length;
+  document.getElementById('lightboxImg').src = lightboxImages[lightboxCurrent];
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lightboxNav(-1);
+    if (e.key === 'ArrowRight') lightboxNav(1);
+  }
+});
+
+function showProjectDetail(slug) {
+  const p = projects[slug];
+  if (!p) return;
+  const imgGallery = p.images.map((src, i) => `
+    <div class="image-gallery-item" onclick="openLightbox(${JSON.stringify(p.images).replace(/"/g, '&quot;')}, ${i})">
+      <img src="${src}" alt="${p.title}">
+    </div>
+  `).join('');
+
+  document.getElementById('projectDetailContent').innerHTML = `
+    <div class="breadcrumb">
+      <a onclick="showPage('projects')">Projects</a>
+      <span>/</span>
+      <span>${p.title}</span>
+    </div>
+    <div class="project-banner">
+      <img class="project-banner-img" src="${p.banner}" alt="${p.title}">
+      <div class="project-banner-overlay"></div>
+      <div class="project-banner-info">
+        <div>
+          <div class="section-label" style="color:var(--gold)">${p.category}</div>
+          <h1 class="project-banner-title">${p.title}</h1>
+        </div>
+        <div class="project-meta-pills">
+          <div class="meta-pill">${p.location}</div>
+          <div class="meta-pill">${p.year}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-detail-body">
+      <div class="project-main">
+        <div class="project-description">
+          ${p.description.split('\n\n').map(para => `<p>${para.trim()}</p>`).join('')}
+        </div>
+
+        <!-- IMAGE GALLERY -->
+        <div class="section-label">Project Gallery</div>
+        <div class="image-gallery-grid">${imgGallery}</div>
+
+        <!-- BEFORE/AFTER -->
+        <div class="before-after-section">
+          <h3 class="ba-title">Before & After</h3>
+          <p class="ba-subtitle">Drag the slider to see the transformation</p>
+          <div class="ba-container" id="baContainer">
+            <div class="ba-before">
+              <img src="${p.beforeImg}" alt="Before">
+              <div class="ba-label">Before</div>
+            </div>
+            <div class="ba-after" id="baAfter">
+              <img src="${p.afterImg}" alt="After">
+              <div class="ba-label">After</div>
+            </div>
+            <div class="ba-handle" id="baHandle">
+              <div class="ba-handle-circle">⇄</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px">
+          <button class="btn-primary" onclick="showPage('contact')">
+            <span>Start a Similar Project</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="project-sidebar">
+        <div class="project-details-card">
+          <h4>Project Details</h4>
+          <div class="detail-row"><span class="label">Location</span><span class="value">${p.location.split(',')[0]}</span></div>
+          <div class="detail-row"><span class="label">Category</span><span class="value">${p.category}</span></div>
+          <div class="detail-row"><span class="label">Size</span><span class="value">${p.size}</span></div>
+          <div class="detail-row"><span class="label">Budget</span><span class="value">${p.budget}</span></div>
+          <div class="detail-row"><span class="label">Timeline</span><span class="value">${p.timeline}</span></div>
+          <div class="detail-row"><span class="label">Year</span><span class="value">${p.year}</span></div>
+        </div>
+        <button class="btn-primary" style="width:100%" onclick="showPage('contact')">
+          <span>Get a Quote</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <br><br>
+        <button class="btn-outline" style="width:100%" onclick="showPage('projects')">
+          <span>← All Projects</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="section-cta">
+      <div class="cta-label">Like What You See?</div>
+      <h2 class="cta-title">Let's Create Your<br><em>Dream Space</em></h2>
+      <p class="cta-subtitle">Every project begins with a conversation. Tell us your vision and we'll make it a reality.</p>
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="showPage('contact')">
+          <span>Book Free Consultation</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline btn-outline-light" onclick="showPage('projects')"><span>More Projects</span></button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">MAIS<span style="color:var(--gold)">O</span>N</div>
+          <p>Creating extraordinary environments since 2009.</p>
+          <div class="footer-socials">
+            <div class="social-btn">IG</div>
+            <div class="social-btn">PI</div>
+            <div class="social-btn">IN</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('projects')">Projects</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><span>14 Pedder Road, Mumbai 400 026</span></li>
+            <li><span>+91 98200 12345</span></li>
+            <li><span>hello@maisondesign.in</span></li>
+          </ul>
+        </div>
+        <div class="footer-col"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Maison Design Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  `;
+
+  showPage('project-detail');
+  setTimeout(initBeforeAfter, 300);
+  setTimeout(checkReveal, 200);
+}
+
+// ============================================================
+// BEFORE/AFTER SLIDER
+// ============================================================
+function initBeforeAfter() {
+  const container = document.getElementById('baContainer');
+  const after = document.getElementById('baAfter');
+  const handle = document.getElementById('baHandle');
+  if (!container || !after || !handle) return;
+  let dragging = false;
+
+  function setPos(x) {
+    const rect = container.getBoundingClientRect();
+    let pct = ((x - rect.left) / rect.width) * 100;
+    pct = Math.max(5, Math.min(95, pct));
+    after.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    handle.style.left = pct + '%';
+  }
+
+  container.addEventListener('mousedown', e => { dragging = true; setPos(e.clientX); });
+  container.addEventListener('touchstart', e => { dragging = true; setPos(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('mousemove', e => { if (dragging) setPos(e.clientX); });
+  window.addEventListener('touchmove', e => { if (dragging) setPos(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('mouseup', () => dragging = false);
+  window.addEventListener('touchend', () => dragging = false);
+}
+
+// ============================================================
+// PROJECT FILTER
+// ============================================================
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+      item.style.animation = 'fadeIn 0.4s ease forwards';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// ============================================================
+// SERVICE DATA
+// ============================================================
+const services = {
+  residential: {
+    title: 'Residential Design',
+    subtitle: 'Homes That Reflect Who You Are',
+    banner: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=80',
+    intro: 'We design bespoke residential interiors for apartments, villas, penthouses, and vacation homes across India and internationally. Every home we create is as individual as the people who live in it.',
+    body: `Our residential design service is comprehensive and deeply personal. We begin by getting to know you — your lifestyle, your daily rituals, your aesthetic instincts, and your aspirations for how you want to live. Only then do we pick up a pencil.
+
+We work on projects at every scale, from single-room transformations to full-scale villa builds. Our team manages every aspect: spatial planning, material specification, furniture sourcing, lighting design, custom joinery, art curation, and final styling.
+
+We believe the best homes are not decorated — they are designed. There's a significant difference. Decoration layers objects onto a space; design builds the space from the inside out, making deliberate decisions about how every element serves the people who inhabit it.`,
+    relatedProjects: ['penthouse', 'villa', 'apartment'],
+  },
+  commercial: {
+    title: 'Commercial & Retail',
+    subtitle: 'Spaces That Work as Hard as You Do',
+    banner: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1400&q=80',
+    intro: 'We design offices, retail environments, restaurants, and hospitality spaces that project brand identity, inspire productivity, and create unforgettable experiences for clients and visitors.',
+    body: `Commercial spaces carry a special responsibility: they must communicate brand values, serve operational requirements, and create genuine delight — all simultaneously, and durably.
+
+Our commercial design work begins with a deep understanding of the client's brand, team culture, and operational workflow. From there, we develop spaces that feel inevitable — as if they couldn't have been designed any other way.
+
+We've worked with startups building their first studio and multinationals refitting their headquarters. We've designed boutique retail stores, restaurant interiors, hotel lobbies, and private member clubs. In each case, our approach is the same: listen first, design second, execute with absolute precision.`,
+    relatedProjects: ['studio', 'boutique', 'hotel'],
+  },
+  renovation: {
+    title: 'Luxury Renovation',
+    subtitle: 'Transformation Without Compromise',
+    banner: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=80',
+    intro: 'We breathe new life into existing spaces — whether heritage properties requiring careful restoration, or dated interiors ready for a contemporary transformation.',
+    body: `Renovation is among the most complex design disciplines. Every decision must honour what exists while reimagining what could be. We excel at finding the balance between preservation and progress.
+
+Our renovation projects range from full-scale structural refurbishments to targeted room refreshes. We work closely with structural engineers, heritage consultants, and specialist contractors to manage every complexity — so you don't have to.
+
+Whether you have a 100-year-old haveli in need of sensitive restoration, or a 1990s apartment ready to be reborn as a contemporary home, our team brings the same rigour, creativity, and care to the process.`,
+    relatedProjects: ['villa', 'cottage', 'hotel'],
+  },
+  furniture: {
+    title: 'Furniture & Art Curation',
+    subtitle: 'The Right Piece in the Right Place',
+    banner: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=80',
+    intro: 'We source and curate furniture, lighting, art, textiles, and accessories from our global network of artisans, designers, galleries, and luxury brands — building collections as unique as the spaces they inhabit.',
+    body: `Great furniture transforms a space. The wrong furniture diminishes it, no matter how beautiful the architecture. Curation is a discipline we take seriously.
+
+Over fifteen years, we've built deep relationships with furniture makers in Italy, Belgium, Scandinavia, and across India. We work with independent studios and established names — always choosing pieces for their quality, provenance, and suitability to the specific project.
+
+Our curation service is available as a standalone offering or as part of a full interior design project. Whether you need a single statement piece or a complete room furnished from scratch, we'll help you find the right thing — and place it perfectly.`,
+    relatedProjects: ['penthouse', 'apartment', 'boutique'],
+  },
+};
+
+function showServiceDetail(slug) {
+  const s = services[slug];
+  if (!s) return;
+
+  const related = (s.relatedProjects || []).map(key => {
+    const p = projects[key];
+    return p ? `
+      <div class="gallery-item" onclick="showProjectDetail('${key}')" style="cursor:pointer">
+        <img class="gallery-item-img" src="${p.images[0]}" alt="${p.title}">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-cat">${p.category} · ${p.location.split(',')[1]?.trim() || ''}</div>
+          <div class="gallery-item-title">${p.title}</div>
+          <div class="gallery-item-btn">View Project →</div>
+        </div>
+      </div>` : '';
+  }).join('');
+
+  document.getElementById('serviceDetailContent').innerHTML = `
+    <div class="breadcrumb">
+      <a onclick="showPage('services')">Services</a>
+      <span>/</span>
+      <span>${s.title}</span>
+    </div>
+    <div class="page-hero" style="height:380px; margin-top:0;">
+      <div class="page-hero-bg" style="background-image: url('${s.banner}');"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="section-label">Our Services</div>
+        <h1 class="page-hero-title">${s.title}</h1>
+      </div>
+    </div>
+
+    <div class="service-detail-body">
+      <div>
+        <p class="service-detail-intro">${s.intro}</p>
+        ${s.body.split('\n\n').map(p => `<p class="service-detail-text">${p.trim()}</p>`).join('')}
+        <div style="margin-top:40px">
+          <button class="btn-primary" onclick="showPage('contact')">
+            <span>Discuss Your Project</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div>
+        <div class="project-details-card">
+          <h4>What's Included</h4>
+          <div class="detail-row"><span class="label">Initial Consultation</span><span class="value">✓ Free</span></div>
+          <div class="detail-row"><span class="label">3D Visualisation</span><span class="value">✓ Included</span></div>
+          <div class="detail-row"><span class="label">Project Management</span><span class="value">✓ Full</span></div>
+          <div class="detail-row"><span class="label">Post-Handover Support</span><span class="value">✓ 3 Months</span></div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-bottom:12px" onclick="showPage('contact')">
+          <span>Get Started</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline" style="width:100%" onclick="showPage('services')">
+          <span>← All Services</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="process-section">
+      <div class="section-label">Our Process</div>
+      <h2 class="section-title">How It <em>Works</em></h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <h4>Free Consultation</h4>
+          <p>We begin with a conversation about your vision, needs, and budget. No commitment required.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <h4>Concept & Design</h4>
+          <p>We develop mood boards, space plans, and 3D renders for your review and feedback.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <h4>Procurement</h4>
+          <p>We source all materials, furniture, and finishes, managing vendor relationships on your behalf.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <h4>Delivery & Handover</h4>
+          <p>We supervise installation and styling, handing over a perfectly finished space.</p>
+        </div>
+      </div>
+    </div>
+
+    ${related ? `
+    <div style="padding:80px 6%">
+      <div class="section-label">Related Work</div>
+      <h2 class="section-title" style="margin-bottom:40px">Related <em>Projects</em></h2>
+      <div class="gallery-grid" style="grid-template-columns:repeat(3,1fr)">${related}</div>
+    </div>` : ''}
+
+    <section class="section-cta">
+      <div class="cta-label">Ready to Begin?</div>
+      <h2 class="cta-title">Your Dream Space<br><em>Awaits</em></h2>
+      <p class="cta-subtitle">Book your complimentary consultation today and take the first step towards an extraordinary interior.</p>
+      <div class="cta-actions">
+        <button class="btn-primary" onclick="showPage('contact')">
+          <span>Book Free Consultation</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">MAIS<span style="color:var(--gold)">O</span>N</div>
+          <p>Creating extraordinary environments since 2009.</p>
+          <div class="footer-socials">
+            <div class="social-btn">IG</div>
+            <div class="social-btn">PI</div>
+            <div class="social-btn">IN</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('projects')">Projects</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><span>14 Pedder Road, Mumbai 400 026</span></li>
+            <li><span>+91 98200 12345</span></li>
+            <li><span>hello@maisondesign.in</span></li>
+          </ul>
+        </div>
+        <div class="footer-col"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Maison Design Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  `;
+  showPage('service-detail');
+  setTimeout(checkReveal, 200);
+}
+
+// ============================================================
+// CONTACT FORM
+// ============================================================
+function submitContactForm() {
+  const fname = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const requirement = document.getElementById('requirement').value.trim();
+  if (!fname || !phone || !requirement) {
+    alert('Please fill in all required fields (Name, Phone, and Project Description).');
+    return;
+  }
+  document.getElementById('contactFormInner').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+function resetForm() {
+  document.getElementById('contactFormInner').style.display = 'block';
+  document.getElementById('formSuccess').classList.remove('show');
+  document.getElementById('fname').value = '';
+  document.getElementById('lname').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('requirement').value = '';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateNavStyle();
+checkReveal();
+</script>
+</body>
+</html>
